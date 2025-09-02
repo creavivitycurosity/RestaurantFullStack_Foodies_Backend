@@ -50,10 +50,10 @@ import org.springframework.context.annotation.Configuration;
 public class PayPalConfig {
 
 //    @Value("${paypal.client.id}")
-    private String clientId="AdWGAw4eqoJUeEaD6AIrODP1mJqqGO0V3YnHibYFYXdc2NzawpztOn4LZcZ18l6fy2kuR2NOI2RqKH6E";
+    private String clientId="your paypal ID";
 
 //    @Value("${paypal.client.secret}")
-    private String clientSecret="EBBV9W6hrMzaojNS-Vp1ROnUUKp2oEMQ9GVRipAsNETTgNuvpoW4sL5slrD82UTQ5rgiCucV-sZnAwMD";
+    private String clientSecret="your paypal secret";
 
     @Bean
     public PayPalHttpClient payPalClient() {

@@ -33,7 +33,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity httpSecurity) throws Exception {
         httpSecurity.csrf(AbstractHttpConfigurer::disable)
                 .cors(Customizer.withDefaults())
-                .authorizeHttpRequests(request -> request.requestMatchers("/","/auth/**", "/public/**","/items/**","/orders/**","/paypal/**","/api/users/**","/index.html", "/static/**", "/favicon.ico", "/logo192.png", "/logo512.png", "/manifest.json", "/robots.txt").permitAll()
+                .authorizeHttpRequests(request -> request.requestMatchers("/","/auth/**", "/public/**","/items/**","/orders/**","/api/images/**" ,"/paypal/**","/api/users/**","/index.html", "/static/**", "/favicon.ico", "/logo192.png", "/logo512.png", "/manifest.json", "/robots.txt").permitAll()
                         .requestMatchers("/admin/**").hasAnyAuthority("ADMIN")
                         .requestMatchers("/error").permitAll()
 

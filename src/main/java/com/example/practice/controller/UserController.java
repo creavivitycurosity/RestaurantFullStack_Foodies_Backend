@@ -34,26 +34,21 @@ public class UserController {
     @Autowired
     private UserAddressRepository userAddressRepository;
     
+    //used...................................................
     @GetMapping
     public List<OurUsers> getAllUsers() {
         return userRepository.findAll();
     }
-//    @GetMapping("/me")
-//    public ResponseEntity<OurUsers> getCurrentUser(@RequestParam String email) {
-//        OurUsers user = userRepository.findByEmail(email)
-//            .orElseThrow(() -> new RuntimeException("User not found"));
-//        return ResponseEntity.ok(user);
-//    }
-//    
-//    
+
     
+  //used.........................................
     @GetMapping("/users/count")
     public ResponseEntity<Long> getUserCount() {
         Long userCount = userRepository.count();
         return ResponseEntity.ok(userCount);
     }
     
-    
+    //used.........................................
     @PostMapping("/upload-image")
     public ResponseEntity<?> uploadImage(
         @RequestParam("image") MultipartFile image,
@@ -75,7 +70,7 @@ public class UserController {
     }
 
     
-
+    //used.............................................
     @PutMapping("/{id}/status")
     public OurUsers toggleUserStatus(@PathVariable Integer id, @RequestParam boolean enabled) {
         Optional<OurUsers> optionalUser = userRepository.findById(id);
@@ -88,7 +83,7 @@ public class UserController {
             throw new RuntimeException("User not found");
         }
     }
-    
+  //used.............................................
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable Integer id) {
         if (userRepository.existsById(id)) {
@@ -97,7 +92,7 @@ public class UserController {
             throw new RuntimeException("User not found");
         }
     }
-    
+    //used.............................................
     @GetMapping("/orders/{email}")
     public ResponseEntity<List<Orders>> getOrdersByEmail(@PathVariable String email) {
         Optional<OurUsers> optionalUser = userRepository.findByEmail(email);
@@ -110,6 +105,8 @@ public class UserController {
         List<Orders> orders = orderRepository.findByUser(user);
         return ResponseEntity.ok(orders);
     }
+    
+    //used..............................................................
     @GetMapping("/image")
     public ResponseEntity<byte[]> getSellerImage(@RequestParam String email) {
         try {
@@ -132,6 +129,7 @@ public class UserController {
         }
     }
     
+    //used.............................................................
     @GetMapping("/me")
     public ResponseEntity<UsersDTO> getCurrentUser(@RequestParam String email) {
         OurUsers user = userRepository.findByEmail(email)
@@ -222,7 +220,7 @@ public class UserController {
 
         return ResponseEntity.ok(addressDTOs);
     }
-
+    //used........................................................
     @PostMapping("/{userId}/addresses")
     public ResponseEntity<AddressDTO> addAddress (@PathVariable Integer userId, @RequestBody AddressDTO addressDTO) {
         OurUsers user = userRepository.findById(userId)
@@ -243,6 +241,8 @@ public class UserController {
         return ResponseEntity.ok(addressDTO);
     }
 
+    
+    //used...............................................
     @PutMapping("/addresses/{addressId}")
     public ResponseEntity<AddressDTO> updateAddress (@PathVariable Integer addressId, @RequestBody AddressDTO addressDTO) {
         UserAddress userAddress = userAddressRepository.findById(addressId)
@@ -261,7 +261,7 @@ public class UserController {
         return ResponseEntity.ok(addressDTO);
     }
     
-    
+    //used...............................................
     @DeleteMapping("/addresses/{addressId}")
     public ResponseEntity<Void> deleteAddress (@PathVariable Integer addressId) {
         userAddressRepository.deleteById(addressId);
@@ -269,6 +269,8 @@ public class UserController {
         return ResponseEntity.noContent().build();
     }
     
+    
+    //used.....................................................
     @GetMapping("user/addresses/{addressId}")
     public ResponseEntity<AddressDTO> getAddress (@PathVariable Integer addressId) {
         UserAddress userAddress = userAddressRepository.findById(addressId)
@@ -358,6 +360,15 @@ public class UserController {
 //            return ResponseEntity.notFound().build();  // User not found
 //        }
 //    }
+//
+    
+//  @GetMapping("/me")
+//  public ResponseEntity<OurUsers> getCurrentUser(@RequestParam String email) {
+//      OurUsers user = userRepository.findByEmail(email)
+//          .orElseThrow(() -> new RuntimeException("User not found"));
+//      return ResponseEntity.ok(user);
+//  }
+//  
 //
 
     

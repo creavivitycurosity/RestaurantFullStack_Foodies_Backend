@@ -14,7 +14,7 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        .allowedOrigins("http://localhost:3000","http://localhost:8080","https://restaurant-full-stack-frontend.vercel.app","https://restaurant-full-stack-website-foodies.vercel.app/")
+                        .allowedOrigins("http://localhost:3000","http://localhost:8080","https://restaurant-full-stack-frontend.vercel.app","https://restaurant-full-stack-website-foodi.vercel.app","https://restaurant-full-stack-website-foodies.vercel.app/")
                         .allowedMethods("GET", "POST", "PUT", "DELETE")
                         .allowedHeaders("*")
                         .allowCredentials(true)
