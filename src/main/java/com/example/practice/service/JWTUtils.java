@@ -20,7 +20,10 @@ public class JWTUtils {
     private static final long EXPIRATION_TIME = 86400000; //24hours or 86400000 milisecs
 
     public JWTUtils(){
-        String secretString = "8ef56ec75784e4b06343de883357e044092b193e8acc28bf05a946331efed570";
+String secretString = System.getenv("JWT_SECRET");
+    if (secretString == null || secretString.isBlank()) {
+        throw new IllegalStateException("JWT_SECRET environment variable is not set");
+    }     
         byte[] keyBytes = Base64.getDecoder().decode(secretString.getBytes(StandardCharsets.UTF_8));
         this.Key = new SecretKeySpec(keyBytes, "HmacSHA256");
     }
