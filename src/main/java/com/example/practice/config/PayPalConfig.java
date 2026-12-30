@@ -12,10 +12,7 @@
 //@Configuration
 //public class PayPalConfig {
 
-//	public String clientId="AdWGAw4eqoJUeEaD6AIrODP1mJqqGO0V3YnHibYFYXdc2NzawpztOn4LZcZ18l6fy2kuR2NOI2RqKH6E";
 
-//    @Value("${paypal.client.secret}")
-//	public String clientSecret="EBBV9W6hrMzaojNS-Vp1ROnUUKp2oEMQ9GVRipAsNETTgNuvpoW4sL5slrD82UTQ5rgiCucV-sZnAwMD";
     
 //    @Value("${paypal.mode}")
 //	public String mode="sandbox";
